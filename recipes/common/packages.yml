@@ -5,24 +5,15 @@ modules:
     install:
       - 1password
 
-  - type: rpm-ostree
-    repos:
-      - https://download.sublimetext.com/rpm/stable/x86_64/sublime-text.repo
-    keys:
-      - https://download.sublimetext.com/sublimehq-rpm-pub.gpg
-    install:
-      - sublime-merge
-      - spacenavd
-      - uv
-    optfix:
-      - sublime_merge
-
   - type: dnf
     repos:
-      copr:
-        - scottames/ghostty
+      files:
+        - https://download.sublimetext.com/rpm/stable/x86_64/sublime-text.repo
       keys:
         - https://dl.google.com/linux/linux_signing_key.pub
+        - https://download.sublimetext.com/sublimehq-rpm-pub.gpg
+      copr:
+        - scottames/ghostty
     install:
       packages:
         # Official ChatGPT desktop RPM (tracks the latest release).
@@ -31,6 +22,9 @@ modules:
         - https://dl.google.com/linux/direct/google-chrome-stable_current_x86_64.rpm
         - ghostty
         - openldap-devel
+        - spacenavd
+        - sublime-merge
+        - uv
 
   - type: default-flatpaks
     configurations:

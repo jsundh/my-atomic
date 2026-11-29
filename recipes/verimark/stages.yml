@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/stage-list-v1.json
+# Import under `stages:` together with verimark/modules.yml under `modules:`.
+stages:
+  - name: libfprint-verimark
+    from: ghcr.io/ublue-os/bazzite-dx-nvidia:stable
+    modules:
+      - type: script
+        scripts:
+          - build-libfprint-verimark.sh

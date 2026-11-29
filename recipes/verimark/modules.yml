@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
+# Requires the libfprint-verimark stage from verimark/stages.yml.
+modules:
+  - type: copy
+    from: libfprint-verimark
+    src: /out/
+    dest: /usr/lib64/libfprint-verimark/
+
+  - type: files
+    files:
+      - source: overlays/verimark
+        destination: /

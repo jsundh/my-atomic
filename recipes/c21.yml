@@ -6,6 +6,9 @@ description: NVIDIA RTX desktop, bazzite-dx (KDE)
 base-image: ghcr.io/ublue-os/bazzite-dx-nvidia
 image-version: stable
 
+stages:
+  - from-file: verimark/stages.yml
+
 modules:
   - from-file: common/packages.yml
 
@@ -15,6 +18,8 @@ modules:
     files:
       - source: overlays/c21
         destination: /
+
+  - from-file: verimark/modules.yml
 
   - from-file: common/services.yml
 

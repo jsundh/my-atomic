@@ -43,3 +43,6 @@ jobs:
 
           # enabled by default, disable if your image is small and you want faster builds
           maximize_build_space: true
+
+          # The Bazzite base alone exceeds Docker's ~127-layer limit.
+          chunkah: true

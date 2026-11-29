@@ -1,6 +1,11 @@
 # my-bluefin &nbsp; [![bluebuild build badge](https://github.com/jsundh/my-bluefin/actions/workflows/build.yml/badge.svg)](https://github.com/jsundh/my-bluefin/actions/workflows/build.yml)
 
-My personal [BlueBuild](https://blue-build.org/how-to/setup/) image based on `bluefin-dx`.
+My personal [BlueBuild](https://blue-build.org/how-to/setup/) images, one per machine:
+
+| Image | Machine | Base |
+|---|---|---|
+| `ghcr.io/jsundh/l25` | Framework Laptop 13 (AMD) | `bluefin-dx` (GNOME) |
+| `ghcr.io/jsundh/c21` | NVIDIA RTX desktop | `bazzite-dx-nvidia` (KDE Plasma) |
 
 ## Installation
 
@@ -12,7 +17,7 @@ To rebase an existing atomic Fedora installation to the latest build:
 - First rebase to the unsigned image, to get the proper signing keys and policies installed:
 
   ```sh
-  rpm-ostree rebase ostree-unverified-registry:ghcr.io/jsundh/my-bluefin:latest
+  rpm-ostree rebase ostree-unverified-registry:ghcr.io/jsundh/<image>:latest
   ```
 
 - Reboot to complete the rebase:
@@ -24,7 +29,7 @@ To rebase an existing atomic Fedora installation to the latest build:
 - Then rebase to the signed image, like so:
 
   ```sh
-  rpm-ostree rebase ostree-image-signed:docker://ghcr.io/jsundh/my-bluefin:latest
+  rpm-ostree rebase ostree-image-signed:docker://ghcr.io/jsundh/<image>:latest
   ```
 
 - Reboot again to complete the installation
@@ -33,13 +38,35 @@ To rebase an existing atomic Fedora installation to the latest build:
   systemctl reboot
   ```
 
-The `latest` tag will automatically point to the latest build. That build will still always use the Fedora version specified in `recipe.yml`, so you won't get accidentally updated to the next major version.
+The `latest` tag will automatically point to the latest build. Each recipe follows its base image's `stable` channel, so Fedora major-version upgrades arrive when the base image moves to them.
+
+## Repository layout
+
+```
+recipes/
+  <host>.yml            buildable recipe for one machine, named after its hostname
+  common/               module lists every recipe includes
+  <feature>/            module lists for an optional feature a recipe opts into
+files/
+  overlays/
+    common/             copied onto / in every image
+    <host>/             copied onto / in that machine's image, after common/
+    <feature>/          copied onto / by that feature's module list
+  scripts/              scripts run by the script module
+  gschema-overrides/    GNOME defaults compiled by the gschema-overrides module
+  <input>/              other build inputs that a script reads
+```
+
+- Only the top level of `recipes/` holds buildable recipes. Subdirectories hold fragments that recipes include with `from-file`, using paths relative to `recipes/`.
+- Everything under `files/overlays/` lands on the image root at the same relative path: `files/overlays/c21/etc/xdg/kxkbrc` becomes `/etc/xdg/kxkbrc`. The other directories under `files/` are inputs for a specific module or script; `scripts/` and `gschema-overrides/` have the names BlueBuild requires.
+- Put a file in the narrowest place that covers every machine that needs it: `common/` for all of them, `<host>/` for one, a feature directory for something that only comes with that feature.
+- A new machine gets its own recipe: copy the closest one, rename it to the new hostname, and add it to the matrix in `.github/workflows/build.yml`. Existing installs keep their image.
 
 ## SpaceMouse + Onshape in Firefox
 
 The image ships [spacenavd](https://github.com/FreeSpacenav/spacenavd) (device driver, system service) and a [spacenav-ws](https://github.com/RmStorm/spacenav-ws) user service that serves the 3Dconnexion WebSocket protocol Onshape expects on `wss://127.51.68.120:8181`. A few one-time steps remain per user/Firefox profile:
 
-1. Pair the SpaceMouse in GNOME Settings → Bluetooth.
+1. Pair the SpaceMouse in the desktop's Bluetooth settings.
 2. In Firefox, install a userscript manager (Tampermonkey/Violentmonkey) and the "Onshape 3D-Mouse on Linux in-page patch" userscript linked from the [spacenav-ws README](https://github.com/RmStorm/spacenav-ws) — it patches Onshape's platform detection so it attempts the driver connection on Linux/Firefox.
 3. Visit `https://127.51.68.120:8181` once in Firefox and accept the self-signed certificate (spacenav-ws auto-generates it; the exception is stored per Firefox profile).
 
@@ -68,5 +95,5 @@ If build on Fedora Atomic, you can generate an offline ISO with the instructions
 These images are signed with [Sigstore](https://www.sigstore.dev/)'s [cosign](https://github.com/sigstore/cosign). You can verify the signature by downloading the `cosign.pub` file from this repo and running the following command:
 
 ```bash
-cosign verify --key cosign.pub ghcr.io/jsundh/my-bluefin
+cosign verify --key cosign.pub ghcr.io/jsundh/<image>
 ```

@@ -1,0 +1,10 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
+modules:
+  - type: systemd
+    system:
+      enabled:
+        - spacenavd.service
+    user:
+      enabled:
+        - spacenav-ws.service

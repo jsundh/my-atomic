@@ -1,11 +1,5 @@
 ---
-# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
-name: my-bluefin
-description: My personal bluefin-dx image
-
-base-image: ghcr.io/ublue-os/bluefin-dx
-image-version: stable
-
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
 modules:
   - type: bling
     install:
@@ -36,13 +30,7 @@ modules:
         - cyrus-sasl-devel
         - https://dl.google.com/linux/direct/google-chrome-stable_current_x86_64.rpm
         - ghostty
-        - libgtop2
-        - lm_sensors
         - openldap-devel
-
-  - type: script
-    scripts:
-      - install-framework-tool.sh
 
   - type: default-flatpaks
     configurations:
@@ -65,28 +53,3 @@ modules:
       nerd-fonts:
         - CascadiaCode
         - CascadiaMono
-
-  - type: files
-    files:
-      - source: system
-        destination: /
-
-  - type: script
-    snippets:
-      - update-ca-trust
-
-  - type: gnome-extensions
-    install:
-      - 1460  # Vitals
-
-  - type: gschema-overrides
-
-  - type: systemd
-    system:
-      enabled:
-        - spacenavd.service
-    user:
-      enabled:
-        - spacenav-ws.service
-
-  - type: signing

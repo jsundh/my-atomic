@@ -1,0 +1,21 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+name: c21
+description: NVIDIA RTX desktop, bazzite-dx (KDE)
+
+base-image: ghcr.io/ublue-os/bazzite-dx-nvidia
+image-version: stable
+
+modules:
+  - from-file: common/packages.yml
+
+  - from-file: common/system-files.yml
+
+  - type: files
+    files:
+      - source: overlays/c21
+        destination: /
+
+  - from-file: common/services.yml
+
+  - type: signing

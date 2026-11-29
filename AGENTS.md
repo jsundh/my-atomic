@@ -2,26 +2,32 @@
 
 ## Repository
 
-This repository defines a custom BlueBuild OS image based on Bluefin DX (Fedora Atomic / Universal Blue). `recipes/recipe.yml` is the source of truth for the base image, installed software, and module configuration. Installation and per-user setup are documented in `README.md`.
+This repository defines custom BlueBuild OS images (Fedora Atomic / Universal Blue), one recipe per machine, named after its hostname:
+
+- `recipes/l25.yml`: Framework Laptop 13 (AMD), based on Bluefin DX (GNOME).
+- `recipes/c21.yml`: NVIDIA RTX desktop, based on Bazzite DX NVIDIA (KDE Plasma).
+
+Modules shared by both live in `recipes/common/` and are included with `from-file`. Installation and per-user setup are documented in `README.md`.
 
 ## Validation
 
 ```sh
-bluebuild validate recipes/recipe.yml   # validate after recipe changes
-bluebuild generate recipes/recipe.yml   # render the Containerfile for inspection
-bluebuild build recipes/recipe.yml      # full local build; requires a container runtime
+bluebuild validate recipes/<host>.yml   # validate after recipe changes
+bluebuild generate recipes/<host>.yml   # render the Containerfile for inspection
+bluebuild build recipes/<host>.yml      # full local build; requires a container runtime
 ```
 
 There is no test suite. Recipe validation checks configuration, not package installation or runtime behavior. Image builds run through `.github/workflows/build.yml`; desktop and hardware behavior needs verification on a running system. The generated `Containerfile` is gitignored.
 
 ## Architecture
 
-Modules execute in recipe order. The `files` module copies `files/system/` onto the image root, with source paths mirroring destination paths. Trust-store regeneration must run after CA files are copied, and service enablement must run after custom unit files are installed.
+Where recipes, fragments and files belong is described in [README.md § Repository layout](README.md#repository-layout); follow it when adding files. Modules execute in recipe order. Trust-store regeneration must run after CA files are copied, and service enablement must run after custom unit files are installed.
 
-- `files/gschema-overrides/` contains GNOME defaults compiled by the `gschema-overrides` module.
-- `files/system/usr/share/xkeyboard-config-2/symbols/us` is an upstream keyboard-symbols file with a custom `dvorak` variant. Keep edits within that variant and preserve the `usr/share/xkeyboard-config-2/` destination path.
-- `files/system/usr/lib/systemd/user/spacenav-ws.service` pins the SpaceMouse WebSocket bridge version in its `uvx` command. Browser setup is documented in `README.md`.
-- Locally modified `/etc` files can shadow image defaults on upgrades; account for this when verifying configuration changes such as `files/system/etc/spnavrc`.
+- `files/gschema-overrides/` contains GNOME defaults compiled by the `gschema-overrides` module (l25 only).
+- `files/overlays/c21/etc/xdg/kxkbrc` sets the KDE keyboard layout as a system-wide default; per-user changes in `~/.config` take precedence.
+- `files/overlays/common/usr/share/xkeyboard-config-2/symbols/us` is an upstream keyboard-symbols file with a custom `dvorak` variant. Keep edits within that variant and preserve the `usr/share/xkeyboard-config-2/` destination path.
+- `files/overlays/common/usr/lib/systemd/user/spacenav-ws.service` pins the SpaceMouse WebSocket bridge version in its `uvx` command. Browser setup is documented in `README.md`.
+- Locally modified `/etc` files can shadow image defaults on upgrades; account for this when verifying configuration changes such as `files/overlays/common/etc/spnavrc`.
 
 ## Conventions
 

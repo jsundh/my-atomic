@@ -91,17 +91,23 @@ The BIOS value is the persistent one; a limit set with `framework_tool` may not 
 
 `iso/` layers a live session onto a built image so [titanoboa](https://github.com/ublue-os/titanoboa) can turn it into a bootable USB image. It keeps the image's own kernel (so NVIDIA works), which is not signed with a key a stock firmware trusts: disable Secure Boot before booting it. On a Windows machine with BitLocker, have the recovery key at hand before changing Secure Boot.
 
+Everything runs rootless. The Bazzite base has more layers than Docker allows, so build with the Podman driver. Titanoboa's published container image is not pullable, so build it from source (the commit Bazzite's ISO workflow pins):
+
 ```sh
-bluebuild build recipes/c21.yml
-podman image scp localhost/c21:latest root@localhost::
-sudo podman build --cap-add sys_admin --security-opt label=disable \
-    --build-arg BASE_IMAGE=localhost/c21:latest -t localhost/c21-live iso/
+bluebuild build -B podman -I podman -R podman recipes/c21.yml
+podman build --cap-add sys_admin --security-opt label=disable \
+    --build-arg BASE_IMAGE=localhost/c21:latest_linux_amd64 -t localhost/c21-live iso/
+
+git clone https://github.com/ublue-os/titanoboa.git /tmp/titanoboa
+git -C /tmp/titanoboa checkout 5c457c3d0518bd17e754be0fd98a60d29d26abb4
+podman build -t localhost/titanoboa /tmp/titanoboa
+
 mkdir -p output
-sudo podman run --rm --privileged --security-opt label=disable \
+podman run --rm --cap-add sys_admin --security-opt label=disable \
     -v ./output:/output \
-    -v /var/lib/containers/storage:/usr/lib/containers/storage:ro \
+    -v ~/.local/share/containers/storage:/usr/lib/containers/storage:ro \
     --mount type=image,source=localhost/c21-live,dst=/rootfs \
-    ghcr.io/ublue-os/titanoboa:latest
+    localhost/titanoboa
 ```
 
 Write `output/*.iso` to a USB stick (16 GB or larger) with Fedora Media Writer or `dd`. The live session logs in as `liveuser` and discards all changes on reboot.

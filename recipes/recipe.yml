@@ -50,6 +50,13 @@ modules:
           - org.chromium.Chromium
           - org.signal.Signal
           - org.videolan.VLC
+      - scope: system
+        repo:
+          url: https://dl.flatpark.org/flatpark.flatpakrepo
+          name: flatpark
+          title: FlatPark
+        install:
+          - eu.opencloud.desktop.opencloud
 
   - type: fonts
     fonts:

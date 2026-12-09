@@ -1,0 +1,10 @@
+label: "my-bluefin-live"
+grub2:
+  timeout: 5
+  entries:
+    - name: "Live session"
+      linux: "/images/pxeboot/vmlinuz quiet rhgb root=live:CDLABEL=my-bluefin-live enforcing=0 rd.live.image"
+      initrd: "/images/pxeboot/initrd.img"
+    - name: "Live session (basic graphics)"
+      linux: "/images/pxeboot/vmlinuz quiet rhgb root=live:CDLABEL=my-bluefin-live enforcing=0 rd.live.image nomodeset"
+      initrd: "/images/pxeboot/initrd.img"

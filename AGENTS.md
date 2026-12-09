@@ -25,6 +25,7 @@ Where recipes, fragments and files belong is described in [README.md § Reposito
 
 - `files/gschema-overrides/` contains GNOME defaults compiled by the `gschema-overrides` module (l25 only).
 - `files/overlays/c21/etc/xdg/kxkbrc` sets the KDE keyboard layout as a system-wide default; per-user changes in `~/.config` take precedence.
+- `iso/` turns a built image into a live ISO via titanoboa; see `README.md`.
 - `files/overlays/common/usr/share/xkeyboard-config-2/symbols/us` is an upstream keyboard-symbols file with a custom `dvorak` variant. Keep edits within that variant and preserve the `usr/share/xkeyboard-config-2/` destination path.
 - `files/overlays/common/usr/lib/systemd/user/spacenav-ws.service` pins the SpaceMouse WebSocket bridge version in its `uvx` command. Browser setup is documented in `README.md`.
 - Locally modified `/etc` files can shadow image defaults on upgrades; account for this when verifying configuration changes such as `files/overlays/common/etc/spnavrc`.

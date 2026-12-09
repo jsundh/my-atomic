@@ -55,6 +55,7 @@ files/
   scripts/              scripts run by the script module
   gschema-overrides/    GNOME defaults compiled by the gschema-overrides module
   <input>/              other build inputs that a script reads
+iso/                    live ISO layer, see Live ISO
 ```
 
 - Only the top level of `recipes/` holds buildable recipes. Subdirectories hold fragments that recipes include with `from-file`, using paths relative to `recipes/`.
@@ -86,9 +87,24 @@ sudo framework_tool --charge-limit       # show the current limit
 
 The BIOS value is the persistent one; a limit set with `framework_tool` may not survive a reboot.
 
-## ISO
+## Live ISO
 
-If build on Fedora Atomic, you can generate an offline ISO with the instructions available [here](https://blue-build.org/learn/universal-blue/#fresh-install-from-an-iso). These ISOs cannot unfortunately be distributed on GitHub for free due to large sizes, so for public projects something else has to be used for hosting.
+`iso/` layers a live session onto a built image so [titanoboa](https://github.com/ublue-os/titanoboa) can turn it into a bootable USB image. It keeps the image's own kernel (so NVIDIA works), which is not signed with a key a stock firmware trusts: disable Secure Boot before booting it. On a Windows machine with BitLocker, have the recovery key at hand before changing Secure Boot.
+
+```sh
+bluebuild build recipes/c21.yml
+podman image scp localhost/c21:latest root@localhost::
+sudo podman build --cap-add sys_admin --security-opt label=disable \
+    --build-arg BASE_IMAGE=localhost/c21:latest -t localhost/c21-live iso/
+mkdir -p output
+sudo podman run --rm --privileged --security-opt label=disable \
+    -v ./output:/output \
+    -v /var/lib/containers/storage:/usr/lib/containers/storage:ro \
+    --mount type=image,source=localhost/c21-live,dst=/rootfs \
+    ghcr.io/ublue-os/titanoboa:latest
+```
+
+Write `output/*.iso` to a USB stick (16 GB or larger) with Fedora Media Writer or `dd`. The live session logs in as `liveuser` and discards all changes on reboot.
 
 ## Verification
 

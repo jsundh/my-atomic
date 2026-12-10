@@ -27,11 +27,14 @@ modules:
     repos:
       copr:
         - scottames/ghostty
+      keys:
+        - https://dl.google.com/linux/linux_signing_key.pub
     install:
       packages:
         # Official ChatGPT desktop RPM (tracks the latest release).
         - https://persistent.oaistatic.com/codex-app-prod/linux/rpm/latest/chatgpt.x86_64.rpm
         - cyrus-sasl-devel
+        - https://dl.google.com/linux/direct/google-chrome-stable_current_x86_64.rpm
         - ghostty
         - libgtop2
         - lm_sensors
@@ -47,7 +50,6 @@ modules:
         install:
           - ch.protonmail.protonmail-bridge
           - dev.deedles.Trayscale
-          - org.chromium.Chromium
           - org.signal.Signal
           - org.videolan.VLC
       - scope: system

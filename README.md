@@ -40,6 +40,8 @@ To rebase an existing atomic Fedora installation to the latest build:
 
 The `latest` tag will automatically point to the latest build. Each recipe follows its base image's `stable` channel, so Fedora major-version upgrades arrive when the base image moves to them.
 
+On c21 with Secure Boot on, enroll the Universal Blue key so the NVIDIA kernel modules load. Run `ujust enroll-secure-boot-key`, reboot, and in MokManager choose *Enroll MOK* with the password `universalblue`.
+
 ## Repository layout
 
 ```

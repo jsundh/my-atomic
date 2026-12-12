@@ -4,8 +4,8 @@ My personal [BlueBuild](https://blue-build.org/how-to/setup/) images, one per ma
 
 | Image | Machine | Base |
 |---|---|---|
-| `ghcr.io/jsundh/l25` | Framework Laptop 13 (AMD) | `bluefin-dx` (GNOME) |
-| `ghcr.io/jsundh/c21` | NVIDIA RTX desktop | `bazzite-dx-nvidia` (KDE Plasma) |
+| `ghcr.io/jsundh/my-atomic-l25` | Framework Laptop 13 (AMD) | `bluefin-dx` (GNOME) |
+| `ghcr.io/jsundh/my-atomic-c21` | NVIDIA RTX desktop | `bazzite-dx-nvidia` (KDE Plasma) |
 
 ## Installation
 
@@ -98,7 +98,7 @@ Everything runs rootless. The Bazzite base has more layers than Docker allows, s
 ```sh
 bluebuild build -B podman -I podman -R podman recipes/c21.yml
 podman build --cap-add sys_admin --security-opt label=disable \
-    --build-arg BASE_IMAGE=localhost/c21:latest_linux_amd64 -t localhost/c21-live iso/
+    --build-arg BASE_IMAGE=localhost/my-atomic-c21:latest_linux_amd64 -t localhost/c21-live iso/
 
 git clone https://github.com/ublue-os/titanoboa.git /tmp/titanoboa
 git -C /tmp/titanoboa checkout 5c457c3d0518bd17e754be0fd98a60d29d26abb4

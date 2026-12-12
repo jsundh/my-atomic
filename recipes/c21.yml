@@ -1,6 +1,6 @@
 ---
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
-name: c21
+name: my-atomic-c21
 description: NVIDIA RTX desktop, bazzite-dx (KDE)
 
 base-image: ghcr.io/ublue-os/bazzite-dx-nvidia

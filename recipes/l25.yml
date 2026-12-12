@@ -12,7 +12,7 @@ modules:
   - type: dnf
     install:
       packages:
-        # Runtime dependencies of the Vitals GNOME extension.
+        # Runtime dependencies of the Astra Monitor GNOME extension.
         - libgtop2
         - lm_sensors
 
@@ -36,7 +36,7 @@ modules:
 
   - type: gnome-extensions
     install:
-      - 1460  # Vitals
+      - 6682  # Astra Monitor
 
   - type: gschema-overrides
 

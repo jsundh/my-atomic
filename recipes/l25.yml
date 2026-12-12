@@ -12,6 +12,7 @@ modules:
   - type: dnf
     install:
       packages:
+        - darkman
         # Runtime dependencies of the Astra Monitor GNOME extension.
         - libgtop2
         - lm_sensors

@@ -21,7 +21,10 @@ modules:
         - cyrus-sasl-devel
         - https://dl.google.com/linux/direct/google-chrome-stable_current_x86_64.rpm
         - ghostty
+        - iotop-c
         - openldap-devel
+        - powertop
+        - qemu-user-static
         - spacenavd
         - sublime-merge
         - uv
@@ -37,6 +40,7 @@ modules:
           - com.github.PintaProject.Pinta
           - com.makemkv.MakeMKV
           - com.prusa3d.PrusaSlicer
+          - com.ranfdev.DistroShelf
           - com.rtosta.zapzap
           - com.slack.Slack
           - com.spotify.Client
@@ -44,8 +48,10 @@ modules:
           - dev.deedles.Trayscale
           - io.gitlab.adhami3310.Impression
           - io.kinvolk.Headlamp
+          - io.podman_desktop.PodmanDesktop
           - it.mijorus.gearlever
           - md.obsidian.Obsidian
+          - me.iepure.devtoolbox
           - org.audacityteam.Audacity
           - org.blender.Blender
           - org.bunkus.mkvtoolnix-gui

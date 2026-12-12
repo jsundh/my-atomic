@@ -11,6 +11,7 @@ toggle-quick-settings=@as []
 
 [org.gnome.desktop.wm.keybindings]
 minimize=@as []
+toggle-on-all-workspaces=['<Super>r']
 
 switch-to-workspace-1=['<Super>h']
 switch-to-workspace-2=['<Super>t']

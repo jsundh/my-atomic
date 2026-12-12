@@ -25,6 +25,7 @@ modules:
         - spacenavd
         - sublime-merge
         - uv
+        - wireshark
 
   - type: default-flatpaks
     configurations:

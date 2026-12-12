@@ -16,6 +16,13 @@ modules:
         - libgtop2
         - lm_sensors
 
+  - type: default-flatpaks
+    configurations:
+      - scope: system
+        install:
+          - com.valvesoftware.Steam
+          - io.github.pwr_solaar.solaar
+
   - type: script
     scripts:
       - install-framework-tool.sh

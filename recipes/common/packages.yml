@@ -32,7 +32,35 @@ modules:
       - scope: system
         install:
           - ch.protonmail.protonmail-bridge
+          - com.discordapp.Discord
+          - com.emqx.MQTTX
+          - com.github.PintaProject.Pinta
+          - com.makemkv.MakeMKV
+          - com.prusa3d.PrusaSlicer
+          - com.rtosta.zapzap
+          - com.slack.Slack
+          - com.spotify.Client
+          - com.usebottles.bottles
           - dev.deedles.Trayscale
+          - io.gitlab.adhami3310.Impression
+          - io.kinvolk.Headlamp
+          - it.mijorus.gearlever
+          - md.obsidian.Obsidian
+          - org.audacityteam.Audacity
+          - org.blender.Blender
+          - org.bunkus.mkvtoolnix-gui
+          - org.cloudcompare.CloudCompare
+          - org.deskflow.deskflow
+          - org.fedoraproject.MediaWriter
+          - org.filezillaproject.Filezilla
+          - org.keepassxc.KeePassXC
+          - org.libreoffice.LibreOffice
+          - org.mozilla.thunderbird
+          - org.pgadmin.pgadmin4
+          - org.prismlauncher.PrismLauncher
+          # QGIS has stable and lts branches; an unqualified ID fails the whole install.
+          - org.qgis.qgis//stable
+          - org.raspberrypi.rpi-imager
           - org.signal.Signal
           - org.videolan.VLC
       - scope: system

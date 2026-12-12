@@ -1,4 +1,4 @@
-# my-bluefin &nbsp; [![bluebuild build badge](https://github.com/jsundh/my-bluefin/actions/workflows/build.yml/badge.svg)](https://github.com/jsundh/my-bluefin/actions/workflows/build.yml)
+# my-atomic &nbsp; [![bluebuild build badge](https://github.com/jsundh/my-atomic/actions/workflows/build.yml/badge.svg)](https://github.com/jsundh/my-atomic/actions/workflows/build.yml)
 
 My personal [BlueBuild](https://blue-build.org/how-to/setup/) images, one per machine:
 

@@ -2,6 +2,7 @@
 # Import under `stages:` together with verimark/modules.yml under `modules:`.
 stages:
   - name: libfprint-verimark
+    # Must match the base image of the recipe that includes this stage.
     from: ghcr.io/ublue-os/bazzite-dx-nvidia:stable
     modules:
       - type: script

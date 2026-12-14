@@ -1,3 +1,6 @@
+// Upstream file with a custom "dvorak" variant: edit only that variant.
+// /usr/share/X11/xkb links to this directory, so install it here, not there.
+
 // Keyboard layouts for the United States of America.
 
 default partial alphanumeric_keys modifier_keys

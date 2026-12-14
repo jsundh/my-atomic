@@ -2,3 +2,5 @@
 LayoutList=us
 VariantList=dvorak
 Use=true
+Options=ctrl:nocaps
+ResetOldOptions=true

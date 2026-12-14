@@ -24,7 +24,7 @@ There is no test suite. Recipe validation checks configuration, not package inst
 Where recipes, fragments and files belong is described in [README.md § Repository layout](README.md#repository-layout); follow it when adding files. Modules execute in recipe order. Trust-store regeneration must run after CA files are copied, and service enablement must run after custom unit files are installed.
 
 - `files/gschema-overrides/` contains GNOME defaults compiled by the `gschema-overrides` module (l25 only).
-- `files/overlays/c21/etc/xdg/kxkbrc` sets the KDE keyboard layout as a system-wide default; per-user changes in `~/.config` take precedence.
+- `files/overlays/c21/etc/xdg/kxkbrc` sets the KDE keyboard layout and Caps Lock as Control as system-wide defaults; per-user changes in `~/.config` take precedence.
 - `iso/` turns a built image into a live ISO via titanoboa; see `README.md`.
 - `recipes/verimark/*.yml` build a patched libfprint for the Kensington VeriMark Desktop reader in a separate stage. Only fprintd loads it, via `files/overlays/verimark/`. The stage's `from:` must match the base image of the recipe that includes it (currently c21).
 - `files/overlays/common/usr/share/xkeyboard-config-2/symbols/us` is an upstream keyboard-symbols file with a custom `dvorak` variant. Keep edits within that variant and preserve the `usr/share/xkeyboard-config-2/` destination path.

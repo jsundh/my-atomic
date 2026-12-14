@@ -30,6 +30,7 @@ modules:
         - sublime-merge
         - uv
         - wireshark
+        - xdg-native-messaging-proxy
 
   - type: default-flatpaks
     configurations:

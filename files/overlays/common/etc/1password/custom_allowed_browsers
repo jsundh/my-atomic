@@ -1,0 +1,3 @@
+# Flatpak browsers start 1Password-BrowserSupport through this proxy, and
+# 1Password accepts only a parent process it knows or finds listed here.
+xdg-native-messaging-proxy

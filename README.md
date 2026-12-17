@@ -14,29 +14,28 @@ My personal [BlueBuild](https://blue-build.org/how-to/setup/) images, one per ma
 
 To rebase an existing atomic Fedora installation to the latest build:
 
-- First rebase to the unsigned image, to get the proper signing keys and policies installed:
-
-  ```sh
-  rpm-ostree rebase ostree-unverified-registry:ghcr.io/jsundh/<image>:latest
-  ```
-
-- Reboot to complete the rebase:
-
-  ```sh
-  systemctl reboot
-  ```
-
-- Then rebase to the signed image, like so:
+- From a Universal Blue image (Bluefin, Bazzite), rebase to the signed image and reboot:
 
   ```sh
   rpm-ostree rebase ostree-image-signed:docker://ghcr.io/jsundh/<image>:latest
-  ```
-
-- Reboot again to complete the installation
-
-  ```sh
   systemctl reboot
   ```
+
+- From any other atomic Fedora image, rebase to the unsigned image and reboot:
+
+  ```sh
+  rpm-ostree rebase ostree-unverified-registry:ghcr.io/jsundh/<image>:latest
+  systemctl reboot
+  ```
+
+  Then rebase to the signed image and reboot again:
+
+  ```sh
+  rpm-ostree rebase ostree-image-signed:docker://ghcr.io/jsundh/<image>:latest
+  systemctl reboot
+  ```
+
+After the reboot, check that `jq '.transports.docker | keys' /etc/containers/policy.json` lists `ghcr.io/jsundh/<image>`.
 
 The `latest` tag will automatically point to the latest build. Each recipe follows its base image's `stable` channel, so Fedora major-version upgrades arrive when the base image moves to them.
 

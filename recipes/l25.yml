@@ -37,6 +37,7 @@ modules:
 
   - type: gnome-extensions
     install:
+      - 16  # Auto Move Windows
       - 6682  # Astra Monitor
 
   - type: gschema-overrides

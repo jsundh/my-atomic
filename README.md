@@ -74,6 +74,17 @@ The image ships [spacenavd](https://github.com/FreeSpacenav/spacenavd) (device d
 
 Note: the first start of `spacenav-ws.service` downloads the package from PyPI into `~/.cache/uv`; after that it starts offline.
 
+## Game streaming
+
+The c21 image ships [Moonshine](https://github.com/hgaiser/moonshine), a host for [Moonlight](https://moonlight-stream.org/) clients. Each stream runs on a screen of its own at the resolution the client asks for, so the monitors stay as they are. Two steps remain per user:
+
+1. Enable the service: `sudo systemctl enable --now moonshine@$USER`.
+2. Pair a client: select the host in Moonlight and type the PIN it shows on the Clients page of `https://localhost:47990`.
+
+`moonshine healthcheck` reports what a stream needs from the host. Run it with the service stopped, because a running service holds the ports that it tests.
+
+To update Moonshine, change the version in [recipes/moonshine/modules.yml](recipes/moonshine/modules.yml).
+
 ## Battery charge limit
 
 On Framework laptops, set the charge limit in the BIOS (70%). The EC enforces it on its own, across suspend and reboots. GNOME's "Preserve battery health" is not available: the Linux charge-control path (`cros_charge_control`) is ignored by current Framework EC firmware ([FrameworkComputer/SoftwareFirmwareIssueTracker#85](https://github.com/FrameworkComputer/SoftwareFirmwareIssueTracker/issues/85)).

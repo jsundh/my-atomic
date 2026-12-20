@@ -12,6 +12,8 @@ stages:
 modules:
   - from-file: common/packages.yml
 
+  - from-file: moonshine/modules.yml
+
   - from-file: common/system-files.yml
 
   - type: files

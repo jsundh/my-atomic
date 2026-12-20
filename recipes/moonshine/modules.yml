@@ -1,0 +1,7 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
+modules:
+  - type: dnf
+    install:
+      packages:
+        - https://github.com/hgaiser/moonshine/releases/download/v0.22.0/moonshine-0.22.0-1.x86_64.rpm
